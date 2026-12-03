@@ -29,6 +29,8 @@ jobs:
           papermill notebooks/trips.ipynb output/trips.ipynb \
             -p data_push data/trips.csv \
             -p min_trips ${{ inputs.min_trips || 100 }}
+      - name: Execute the stations notebook
+        run: papermill notebooks/stations.ipynb output/stations.ipynb -p data_path data/trips.csv
       - uses: actions/upload-artifact@v7
         with:
           name: trips-report
