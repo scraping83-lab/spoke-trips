@@ -22,6 +22,8 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - run: mkdir -p output
+      - name: Validate the dataset
+        run: python scripts/validate.py data/trips.csv
       - name: Exceute the notebook
         run: |
           papermill notebooks/trips.ipynb output/trips.ipynb \
@@ -33,4 +35,4 @@ jobs:
           path: output/
           retention-days: 7
       - name: Summary
-        run: cat output/metrics.md >> "GITHUB_STEP_SUMMARY"
+        run: cat output/metrics.md >> "$GITHUB_STEP_SUMMARY"
