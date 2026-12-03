@@ -25,7 +25,7 @@ jobs:
       - name: Exceute the notebook
         run: |
           papermill notebooks/trips.ipynb output/trips.ipynb \
-            -p data_push. data/trips.csv \
+            -p data_push data/trips.csv \
             -p min_trips ${{ inputs.min_trips || 100 }}
       - uses: actions/upload-artifact@v7
         with:
