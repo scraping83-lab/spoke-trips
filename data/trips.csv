@@ -1,6 +1,6 @@
 ride_id,started_at,start_station,end_station,duration_min,rider_type
 R1107,2026-12-01T06:00:00,Old Mill,University Gate,14,casual
-R1218,yesterday,University Gate,Market Square,23,casual
+R1218,2026-12-01T06:00:00,University Gate,Market Square,23,casual
 R1237,2026-12-01T06:01:00,Old Mill,Ferry Dock,20,casual
 R1160,2026-12-01T06:14:00,Harbor Loop,University Gate,24,casual
 R1082,2026-12-01T06:23:00,Market Square,Depot Street,19,casual
