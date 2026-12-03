@@ -13,6 +13,13 @@ def validate(path):
         return problems
     nulls = df[REQUIRED].isna().sum()
     problems += [f"{col} has {n} empty values" for col, n in nulls.items() if n]
+    bad_durations = pd.to_numeric(df["duration_min"], errors="coerce").isna().sum()
+    if bad_durations:
+        problems.append(f"{bad_durations} trips with a non-numeric duration")
+        return problems
+    bad_times = pd.to_datetime(df["started_at"], errors="coerce").isna().sum()
+    if bad_times:
+        problems.append(f"{bad_times} trips with an unparseable start time")
     negatives = (df["duration_min"] <= 0).sum()
     if negatives:
         problems.append(f"{negatives} trips with a non-positive duration")
